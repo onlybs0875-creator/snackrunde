@@ -1,4 +1,4 @@
-// Holt Lebensmittel und alkoholfreie Getränke von edeka24.de: node edeka.js <Zieldatei> [höchstens so viele Kategorien]
+// Holt Lebensmittel, alkoholfreie Getränke und Bier von edeka24.de: node edeka.js <Zieldatei> [höchstens so viele Kategorien]
 // Hält sich an die robots.txt: nur freigegebene Seiten, eine nach der anderen, 5 Sekunden Pause, keine Sitzungs-Adressen.
 const fs = require('fs');
 const BASIS = 'https://www.edeka24.de', PAUSE = 5000, warte = ms => new Promise(r => setTimeout(r, ms));
@@ -11,6 +11,7 @@ const cent = s => { const m = s?.match(/(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})/); ret
 function kategorien(html) {
   const m = new Map();
   for (const [, pfad, name] of html.matchAll(/href="https:\/\/(?:www\.)?edeka24\.de(\/(?:Lebensmittel\/[^\/"?]+|Getraenke-2\/Alkoholfreie-Getraenke)\/[^\/"?]+\/)(?:\?[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g)) if (text(name) && !m.has(pfad)) m.set(pfad, text(name));
+  if (html.includes('edeka24.de/Getraenke-2/Bier/')) m.set('/Getraenke-2/Bier/', 'Bier');
   // Snacks und Getränke zuerst, damit sie in der Auswahl oben stehen.
   const rang = p => p.startsWith('/Getraenke') ? 0 : p.includes('/Suess-Salzig/') ? 1 : 2;
   return [...m].map(([pfad, name]) => ({ pfad, name })).sort((a, b) => rang(a.pfad) - rang(b.pfad));
@@ -45,5 +46,5 @@ async function hole(ziel, hoechstens = Infinity) {
   fs.writeFileSync(ziel + '.neu', JSON.stringify({ stand: new Date().toISOString(), arten: [...new Set([...alle.values()].map(p => p.art))], produkte: [...alle.values()] })); fs.renameSync(ziel + '.neu', ziel);
   console.log(`FERTIG ${alle.size} Produkte, ${kaputt} unlesbar`);
 }
-module.exports = { text, kategorien, produkte, cent };
+module.exports = { text, kategorien, produkte, cent, lade };
 if (require.main === module) hole(process.argv[2], +process.argv[3] || undefined).catch(f => { console.error(f.message); process.exit(1); });

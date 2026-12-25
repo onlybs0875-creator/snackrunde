@@ -1,15 +1,14 @@
 // Holt die Wochenangebote (diese und nächste Woche) von penny.de/angebote: node penny.js <Zieldatei>. Es ist nur eine Seite.
-const fs = require('fs');
+const fs = require('fs'), { sorte } = require('./sorten');
 const KEIN_ESSEN = /Drogerie|Pflanzen|Haushalt|Sport|Multimedia|Feuerwerk|Party|Kochen/i;
-const ALKOHOL = /sekt|wein|secco|champagner|vin de|vino|primitivo|lugana|bitter$|aperitivo|liqueur|likör|ouzo|vermouth|whisk|vodka|wodka|gin\b|\brum\b|rum$|pils|bier|beer|alkoholisch|spritz|feigling|klopfer|smirnoff|mixery|mia$|auslese|sauvignon|bacard/i;
 function produkte(html) {
   const m = new Map();
   for (const [, text] of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) for (const g of JSON.parse(text)['@graph'] ?? []) {
     if (g['@type'] !== 'OfferCatalog' || KEIN_ESSEN.test(g.name)) continue;
     for (const { item: p } of g.itemListElement) {
-      const o = p.offers, name = p.name.replace(/\u00ad/g, '').trim(), cent = Math.round(parseFloat(o.price) * 100), frei = /(^|\s)0,0(?!\d)|alkoholfrei/i.test(name), id = 'penny-' + p.url.split('/').pop() + '-' + o.validFrom;
-      if (!name || !(cent > 0) || m.has(id) || (ALKOHOL.test(name) && !frei)) continue;
-      m.set(id, { id, name, cent, alt: 0, pfand: 0, grund: (p.description ?? '').replace(/(\d)\.(\d)/g, '$1,$2').replace(/(= [\d,]+)\)/, '$1 €)'), bild: /^https:\/\/cdn\.penny\.de\//.test(p.image) ? p.image.replace('imwidth=600', 'imwidth=400') : '', art: g.name, app: /App/.test(o.description ?? ''), von: o.validFrom, bis: o.validThrough });
+      const o = p.offers, name = p.name.replace(/\u00ad/g, '').trim(), cent = Math.round(parseFloat(o.price) * 100), s = sorte(name), id = 'penny-' + p.url.split('/').pop() + '-' + o.validFrom;
+      if (!name || !(cent > 0) || m.has(id) || s === null) continue;
+      m.set(id, { id, name, cent, alt: 0, pfand: 0, grund: (p.description ?? '').replace(/(\d)\.(\d)/g, '$1,$2').replace(/(= [\d,]+)\)/, '$1 €)'), bild: /^https:\/\/cdn\.penny\.de\//.test(p.image) ? p.image.replace('imwidth=600', 'imwidth=400') : '', art: s || g.name, app: /App/.test(o.description ?? ''), von: o.validFrom, bis: o.validThrough });
     }
   }
   return [...m.values()];
