@@ -1,5 +1,5 @@
 // Erst das Netz, sonst die letzte gespeicherte Fassung. So startet die App auch ohne Internet.
-const LAGER = 'snackrunde', DATEIEN = ['./', 'uebersicht.html', 'stil.css', 'gemeinsam.js', 'freunde.js', 'uebersicht.js', 'freunde.webmanifest', 'uebersicht.webmanifest', 'edeka.json', 'penny.json', 'aldi.json', 'icon-180.png', 'icon-512.png'];
+const LAGER = 'snackrunde', DATEIEN = ['./', 'uebersicht.html', 'stil.css', 'gemeinsam.js', 'sortiment.js', 'freunde.js', 'uebersicht.js', 'freunde.webmanifest', 'uebersicht.webmanifest', 'edeka.json', 'penny.json', 'aldi.json', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(LAGER).then(c => c.addAll(DATEIEN))); });
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 self.addEventListener('fetch', e => {
