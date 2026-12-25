@@ -1,0 +1,45 @@
+name: Preise holen und Seite veröffentlichen
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3,15 * * *' # zweimal am Tag
+concurrency: { group: seite, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  preise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      # Klappt ein Abruf nicht, bleibt der letzte Stand stehen und die Seite zeigt sein Datum.
+      - name: Penny-Angebote holen
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node werkzeug/penny.js seite/penny.json
+      - name: Edeka-Preise holen (dauert wegen der Pausen rund 40 Minuten)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node werkzeug/edeka.js seite/edeka.json
+      - name: Neue Preise speichern
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seite/edeka.json seite/penny.json
+          git diff --cached --quiet || git commit -m "Neue Preise"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: seite }
+  seite:
+    needs: preise
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

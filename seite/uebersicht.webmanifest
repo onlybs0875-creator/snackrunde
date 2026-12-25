@@ -1,0 +1,1 @@
+{ "id": "uebersicht", "name": "Snackrunde Übersicht", "short_name": "Übersicht", "lang": "de", "start_url": "uebersicht.html", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Snackrunde</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://olivia3-images.maexware-kundencloud.de https://cdn.penny.de; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Snackrunde">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png"><link rel="manifest" href="freunde.webmanifest"><link rel="stylesheet" href="stil.css"></head><body>
+<header><div class="kopf"><strong>Snackrunde</strong><nav>
+  <button data-tab="shop">Shop</button><button data-tab="liste">Meine Liste <b id="zahl">0</b></button></nav><span id="stand"></span></div></header>
+<main>
+  <section id="shop">
+    <div class="laeden" id="laeden" role="group" aria-label="Laden"></div>
+    <div id="ohne" hidden></div>
+    <input id="suche" type="search" placeholder="Suchen, z. B. Chips Paprika" aria-label="Suchen">
+    <div class="filter" id="filter"><div class="wahl" role="group" aria-label="Auswahl"><button data-nur="">Alle</button><button data-nur="angebot">Angebote</button></div>
+      <span id="treffer"></span><select id="art" aria-label="Kategorie"></select>
+      <select id="sortierung" aria-label="Sortieren"><option value="">Nach Kategorie</option><option value="auf">Preis aufsteigend</option><option value="ab">Preis absteigend</option><option value="name">Name A–Z</option></select></div>
+    <div id="gitter"></div><button id="mehr" class="rand">Mehr anzeigen</button>
+  </section>
+  <section id="liste" hidden><div class="zwei"><div>
+      <div class="titel"><h1>Meine Liste</h1><button class="rand" data-tu="eigenes">+ Eigenes</button></div><div id="posten"></div>
+    </div><aside id="kasse"></aside></div></section>
+</main>
+<div class="leiste"><span class="preis" id="gesamt"></span><button class="voll" data-tab="liste">Zur Liste</button></div>
+<footer>Private Einkaufsliste, kein Verkauf und keine Seite der genannten Läden. Preise von edeka24.de und penny.de ohne Gewähr, im Markt kann es abweichen.</footer>
+<dialog id="dialog"><form method="dialog"></form></dialog><div id="toast" role="status" hidden></div>
+<script src="gemeinsam.js"></script><script src="freunde.js"></script></body></html>
