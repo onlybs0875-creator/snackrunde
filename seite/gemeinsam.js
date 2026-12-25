@@ -26,7 +26,7 @@ function entpacke(text) {
 }
 let toastZeit;
 // Teilt eine Liste nach Läden auf: [[Laden, Produkte], …]
-const LADENFOLGE = ['Edeka', 'Penny', 'Rewe', 'dm', 'Uber Eats'];
+const LADENFOLGE = ['Edeka', 'Penny', 'Aldi', 'Rewe', 'dm', 'Uber Eats'];
 function nachLaden(posten) {
   const m = new Map(); for (const p of posten) { const o = p.ort || 'Andere'; m.has(o) ? m.get(o).push(p) : m.set(o, [p]); }
   const rang = o => { const i = LADENFOLGE.indexOf(o); return i < 0 ? 99 : i; };

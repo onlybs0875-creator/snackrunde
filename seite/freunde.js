@@ -2,7 +2,7 @@ const KEY = 'snackrunde-korb';
 const z = { wer: crypto.randomUUID(), name: '', posten: [], eigene: [], ...JSON.parse(localStorage.getItem(KEY) || '{}') };
 // Läden mit Datei haben geladene Preise. Bei den anderen trägt man Produkte selbst ein, die App merkt sie sich.
 const LAEDEN = [
-  { id: 'Edeka', datei: 'edeka.json', quelle: 'Edeka24' }, { id: 'Penny', datei: 'penny.json', quelle: 'Penny-Angebote' },
+  { id: 'Edeka', datei: 'edeka.json', quelle: 'Edeka24' }, { id: 'Penny', datei: 'penny.json', quelle: 'Penny-Angebote' }, { id: 'Aldi', datei: 'aldi.json', quelle: 'Angebote von Aldi Nord' },
   { id: 'Rewe', web: 'https://www.rewe.de/shop/' }, { id: 'dm', web: 'https://www.dm.de/ernaehrung' }, { id: 'Uber Eats', web: 'https://www.ubereats.com/de' }, { id: 'Andere' }];
 const LEER = { produkte: [], arten: [] }, kataloge = {};
 const heute = () => new Date().toLocaleDateString('sv'), tag = d => +d.slice(8) + '.' + +d.slice(5, 7) + '.';

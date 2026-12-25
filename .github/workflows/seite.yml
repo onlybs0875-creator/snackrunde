@@ -18,13 +18,17 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: node werkzeug/penny.js seite/penny.json
-      # Edeka24 sperrt GitHub-Server (403). Edeka-Preise kommen deshalb von Hand per Push.
+      - name: Aldi-Angebote holen
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node werkzeug/aldi.js seite/aldi.json
+      # Edeka24 sperrt GitHub-Server (403). Edeka-Preise kommen deshalb täglich vom PC per Push.
       - name: Neue Preise speichern
         if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seite/penny.json
+          git add seite/penny.json seite/aldi.json
           git diff --cached --quiet || git commit -m "Neue Preise"
           git pull --rebase
           git push
